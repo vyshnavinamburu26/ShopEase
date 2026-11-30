@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ShopEase - Discover quality products at amazing prices.">
+  <title>ShopEase | Online Shopping Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    Free Shipping on Orders Above ₹999 | Shop Now!
+  </div>
+
+  <header class="header">
+    <a class="logo" href="#home">Shop<span>Ease</span></a>
+
+    <nav class="navbar" id="navbar">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#offers">Offers</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="header-action wishlist-header-button" id="wishlist-button" type="button">
+        ❤️ Wishlist <span id="wishlist-count">0</span>
+      </button>
+      <button class="header-action cart-button" id="cart-button" type="button">
+        🛒 Cart <span id="cart-count">0</span>
+      </button>
+      <button class="header-action orders-header-button" id="orders-button" type="button">
+        📦 My Orders <span id="orders-count">0</span>
+      </button>
+      <button class="header-action account-header-button" id="account-button" type="button">
+        👤 My Account
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="hero-tag">WELCOME TO SHOPEASE</span>
+        <h1>Discover Your <span>Perfect Style</span></h1>
+        <p>Explore amazing products, exciting offers and everything you need in one place.</p>
+        <a href="#products" class="primary-btn">Shop Now →</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" alt="Modern shopping store">
+      </div>
+    </section>
+
+    <section class="categories section-padding" id="categories">
+      <div class="section-heading">
+        <span>EXPLORE OUR STORE</span>
+        <h2>Shop By Category</h2>
+        <p>Find your favourite products easily.</p>
+      </div>
+
+      <div class="category-container">
+        <article class="category-card">
+          <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500" alt="Electronics">
+          <h3>Electronics</h3>
+          <a href="#products" data-category-link="Electronics">Explore →</a>
+        </article>
+        <article class="category-card">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500" alt="Fashion">
+          <h3>Fashion</h3>
+          <a href="#products" data-category-link="Fashion">Explore →</a>
+        </article>
+        <article class="category-card">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Accessories">
+          <h3>Accessories</h3>
+          <a href="#products" data-category-link="Accessories">Explore →</a>
+        </article>
+        <article class="category-card">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500" alt="Home decor">
+          <h3>Home &amp; Living</h3>
+          <a href="#products" data-category-link="Home & Living">Explore →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="products section-padding" id="products">
+      <div class="section-heading">
+        <span>OUR COLLECTION</span>
+        <h2>Featured Products</h2>
+        <p>Discover our popular products.</p>
+      </div>
+
+      <div class="product-controls">
+        <div class="control-group">
+          <label for="search-input">Search Products</label>
+          <input id="search-input" type="search" placeholder="Search by product name...">
+        </div>
+        <div class="control-group">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="all">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Home & Living">Home &amp; Living</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="sort-products">Sort By</label>
+          <select id="sort-products">
+            <option value="default">Default</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name-az">Name: A to Z</option>
+            <option value="name-za">Name: Z to A</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="product-count" id="product-count"></p>
+      <div class="product-container" id="product-container">
+        <p>Loading products...</p>
+      </div>
+    </section>
+
+    <section class="offer-section" id="offers">
+      <div class="offer-content">
+        <span>LIMITED TIME OFFER</span>
+        <h2>Up To 40% OFF</h2>
+        <p>Grab exciting discounts on selected products. Don't miss out on these amazing deals!</p>
+        <a href="#products" class="offer-btn">Explore Offers →</a>
+      </div>
+    </section>
+
+    <section class="benefits section-padding">
+      <div class="section-heading">
+        <span>SHOP WITH CONFIDENCE</span>
+        <h2>Why Choose ShopEase?</h2>
+      </div>
+      <div class="benefit-container">
+        <article class="benefit-card">
+          <div class="benefit-icon">🚚</div>
+          <h3>Fast Delivery</h3>
+          <p>Quick and convenient delivery service.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-icon">🔒</div>
+          <h3>Secure Shopping</h3>
+          <p>A simple and safe shopping experience.</p>
+        </article>
+        <article class="benefit-card">
+          <div class="benefit-icon">💬</div>
+          <h3>Customer Support</h3>
+          <p>We are here to help with your queries.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wishlist-section section-padding" id="wishlist">
+      <div class="section-heading">
+        <span>YOUR FAVOURITES</span>
+        <h2>My Wishlist</h2>
+        <p>Products you have saved for later.</p>
+      </div>
+      <p class="wishlist-product-count" id="wishlist-product-count">0 products saved</p>
+      <div class="wishlist-items" id="wishlist-items">
+        <p class="empty-state">Your wishlist is empty.</p>
+      </div>
+    </section>
+
+    <section class="shopping-cart section-padding" id="shopping-cart">
+      <div class="section-heading">
+        <span>YOUR SHOPPING</span>
+        <h2>Shopping Cart</h2>
+        <p>Review your selected products.</p>
+      </div>
+      <div class="cart-items" id="cart-items">
+        <p class="empty-state">Your cart is empty.</p>
+      </div>
+      <div class="cart-summary" id="cart-summary">
+        <h3>Cart Summary</h3>
+        <div class="summary-row">
+          <span>Total Items:</span>
+          <strong id="total-items">0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Total Price:</span>
+          <strong id="total-price">₹0</strong>
+        </div>
+        <button class="primary-button checkout-button" id="checkout-button" type="button">Proceed to Checkout</button>
+        <button class="secondary-button" id="clear-cart" type="button">Clear Cart</button>
+      </div>
+    </section>
+
+    <section class="checkout-section section-padding" id="checkout">
+      <div class="section-heading">
+        <span>ALMOST THERE</span>
+        <h2>Checkout</h2>
+        <p>Enter your details and review your order.</p>
+      </div>
+
+      <div class="checkout-container">
+        <div class="checkout-form-container">
+          <h3>Customer Details</h3>
+          <form id="checkout-form">
+            <div class="form-group">
+              <label for="customer-name">Full Name</label>
+              <input type="text" id="customer-name" name="customerName" required minlength="3" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+              <label for="customer-email">Email Address</label>
+              <input type="email" id="customer-email" name="customerEmail" required placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+              <label for="customer-phone">Phone Number</label>
+              <input type="tel" id="customer-phone" name="customerPhone" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit phone number">
+            </div>
+            <div class="form-group">
+              <label for="customer-address">Delivery Address</label>
+              <textarea id="customer-address" name="customerAddress" rows="3" required minlength="10" placeholder="Enter your complete address"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="customer-city">City</label>
+              <input type="text" id="customer-city" name="customerCity" required placeholder="Enter your city">
+            </div>
+            <div class="form-group">
+              <label for="customer-pincode">PIN Code</label>
+              <input type="text" id="customer-pincode" name="customerPincode" required maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit PIN code">
+            </div>
+            <button type="submit" class="primary-button place-order-button">Place Demo Order</button>
+          </form>
+        </div>
+
+        <aside class="checkout-summary">
+          <h3>Order Summary</h3>
+          <div id="checkout-items"><p>Your cart is empty.</p></div>
+          <div class="summary-row">
+            <span>Total Items:</span>
+            <strong id="checkout-total-items">0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Total Amount:</span>
+            <strong id="checkout-total-price">₹0</strong>
+          </div>
+          <p class="demo-note">Demo checkout only. No real payment will be collected.</p>
+        </aside>
+      </div>
+
+      <div id="order-confirmation" class="order-confirmation" hidden>
+        <div class="success-icon">✓</div>
+        <h2>Order Placed Successfully!</h2>
+        <p>Thank you for shopping with ShopEase.</p>
+        <p>Your demo order ID is:</p>
+        <strong id="confirmation-order-id"></strong>
+        <p id="confirmation-customer"></p>
+        <p id="confirmation-total"></p>
+        <p class="demo-note">This is a sample order confirmation. No actual purchase or payment was made.</p>
+        <button type="button" id="continue-shopping" class="primary-button">Continue Shopping</button>
+      </div>
+    </section>
+
+    <section class="orders-section section-padding" id="my-orders">
+      <div class="section-heading">
+        <span>YOUR PURCHASES</span>
+        <h2>My Orders</h2>
+        <p>View your previously placed demo orders.</p>
+      </div>
+      <p class="orders-count-text" id="orders-count-text">0 orders placed</p>
+      <div class="orders-container" id="orders-container">
+        <p class="empty-state">You have not placed any orders yet.</p>
+      </div>
+    </section>
+
+    <section class="account-section section-padding" id="my-account">
+      <div class="section-heading">
+        <span>YOUR ACCOUNT</span>
+        <h2>My Profile</h2>
+        <p>Manage your personal information.</p>
+      </div>
+
+      <div class="account-container">
+        <div class="profile-card">
+          <div class="profile-avatar">👤</div>
+          <h3 id="profile-display-name">Guest User</h3>
+          <p id="profile-display-email">No email added</p>
+
+          <div class="profile-details">
+            <div class="profile-detail-row"><span>Full Name</span><strong id="profile-name">Not provided</strong></div>
+            <div class="profile-detail-row"><span>Email Address</span><strong id="profile-email">Not provided</strong></div>
+            <div class="profile-detail-row"><span>Phone Number</span><strong id="profile-phone">Not provided</strong></div>
+            <div class="profile-detail-row"><span>Address</span><strong id="profile-address">Not provided</strong></div>
+            <div class="profile-detail-row"><span>City</span><strong id="profile-city">Not provided</strong></div>
+            <div class="profile-detail-row"><span>PIN Code</span><strong id="profile-pincode">Not provided</strong></div>
+          </div>
+
+          <div class="profile-actions">
+            <button type="button" id="edit-profile-button" class="primary-button">Edit Profile</button>
+            <button type="button" id="logout-button" class="danger-button">Logout</button>
+          </div>
+        </div>
+
+        <div class="edit-profile-card" id="edit-profile-card" hidden>
+          <h3>Edit Your Profile</h3>
+          <form id="profile-form">
+            <div class="form-group">
+              <label for="profile-input-name">Full Name</label>
+              <input type="text" id="profile-input-name" required minlength="3" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+              <label for="profile-input-email">Email Address</label>
+              <input type="email" id="profile-input-email" required placeholder="Enter your email">
+            </div>
+            <div class="form-group">
+              <label for="profile-input-phone">Phone Number</label>
+              <input type="tel" id="profile-input-phone" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="Enter 10-digit phone number">
+            </div>
+            <div class="form-group">
+              <label for="profile-input-address">Address</label>
+              <textarea id="profile-input-address" rows="3" minlength="10" required placeholder="Enter your address"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="profile-input-city">City</label>
+              <input type="text" id="profile-input-city" required placeholder="Enter your city">
+            </div>
+            <div class="form-group">
+              <label for="profile-input-pincode">PIN Code</label>
+              <input type="text" id="profile-input-pincode" maxlength="6" pattern="[0-9]{6}" required placeholder="Enter 6-digit PIN code">
+            </div>
+            <div class="profile-form-actions">
+              <button type="submit" class="primary-button">Save Changes</button>
+              <button type="button" id="cancel-profile-button" class="secondary-button">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <h2>Stay Updated!</h2>
+      <p>Subscribe to receive updates about new products and offers.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <input type="email" placeholder="Enter your email address" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="newsletter-message" id="newsletter-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-container">
+      <div class="footer-about">
+        <h2>Shop<span>Ease</span></h2>
+        <p>Your one-stop destination for quality products and a better online shopping experience.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#offers">Offers</a>
+      </div>
+      <div class="footer-links">
+        <h3>Customer Service</h3>
+        <a href="#contact">Contact Us</a>
+        <a href="#contact">About Us</a>
+        <a href="#contact">Privacy Policy</a>
+        <a href="#contact">Terms &amp; Conditions</a>
+      </div>
+      <div class="footer-links">
+        <h3>Contact Information</h3>
+        <p>Email: support@shopease.demo</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>India</p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2026 ShopEase. All Rights Reserved.</p>
+      <p>Designed and Developed as a Web Development Project.</p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
