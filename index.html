@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <div class="top-bar">
@@ -32,34 +34,48 @@
       <button class="header-action wishlist-header-button" id="wishlist-button" type="button">
         ❤️ Wishlist <span id="wishlist-count">0</span>
       </button>
+
       <button class="header-action cart-button" id="cart-button" type="button">
         🛒 Cart <span id="cart-count">0</span>
       </button>
+
       <button class="header-action orders-header-button" id="orders-button" type="button">
         📦 My Orders <span id="orders-count">0</span>
       </button>
+
       <button class="header-action account-header-button" id="account-button" type="button">
         👤 My Account
       </button>
+
       <button class="header-action admin-header-button" id="admin-button" type="button">
-  ⚙️ Admin
-</button>
+        ⚙️ Admin
+      </button>
     </div>
   </header>
 
   <main>
+
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
       <div class="hero-content">
         <span class="hero-tag">WELCOME TO SHOPEASE</span>
         <h1>Discover Your <span>Perfect Style</span></h1>
-        <p>Explore amazing products, exciting offers and everything you need in one place.</p>
+        <p>
+          Explore amazing products, exciting offers and everything
+          you need in one place.
+        </p>
         <a href="#products" class="primary-btn">Shop Now →</a>
       </div>
+
       <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" alt="Modern shopping store">
+        <img
+          src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900"
+          alt="Modern shopping store"
+        >
       </div>
     </section>
 
+    <!-- CATEGORIES -->
     <section class="categories section-padding" id="categories">
       <div class="section-heading">
         <span>EXPLORE OUR STORE</span>
@@ -73,16 +89,19 @@
           <h3>Electronics</h3>
           <a href="#products" data-category-link="Electronics">Explore →</a>
         </article>
+
         <article class="category-card">
           <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500" alt="Fashion">
           <h3>Fashion</h3>
           <a href="#products" data-category-link="Fashion">Explore →</a>
         </article>
+
         <article class="category-card">
           <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Accessories">
           <h3>Accessories</h3>
           <a href="#products" data-category-link="Accessories">Explore →</a>
         </article>
+
         <article class="category-card">
           <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500" alt="Home decor">
           <h3>Home &amp; Living</h3>
@@ -91,6 +110,7 @@
       </div>
     </section>
 
+    <!-- PRODUCTS -->
     <section class="products section-padding" id="products">
       <div class="section-heading">
         <span>OUR COLLECTION</span>
@@ -103,6 +123,7 @@
           <label for="search-input">Search Products</label>
           <input id="search-input" type="search" placeholder="Search by product name...">
         </div>
+
         <div class="control-group">
           <label for="category-filter">Category</label>
           <select id="category-filter">
@@ -113,6 +134,7 @@
             <option value="Home & Living">Home &amp; Living</option>
           </select>
         </div>
+
         <div class="control-group">
           <label for="sort-products">Sort By</label>
           <select id="sort-products">
@@ -126,36 +148,81 @@
       </div>
 
       <p class="product-count" id="product-count"></p>
+
       <div class="product-container" id="product-container">
         <p>Loading products...</p>
       </div>
     </section>
 
+    <!-- PRODUCT DETAILS -->
+    <section class="product-details-section section-padding" id="product-details" hidden>
+      <button type="button" class="secondary-button" id="back-to-products">
+        ← Back to Products
+      </button>
+
+      <div class="product-details-container">
+        <div class="product-details-image">
+          <img id="details-image" src="" alt="Selected product image">
+        </div>
+
+        <div class="product-details-info">
+          <span class="product-details-badge" id="details-badge"></span>
+          <p class="product-category" id="details-category"></p>
+          <h2 id="details-name"></h2>
+          <p class="product-rating" id="details-rating"></p>
+          <h3 class="product-details-price" id="details-price"></h3>
+
+          <div class="product-description">
+            <h3>Product Description</h3>
+            <p id="details-description"></p>
+          </div>
+
+          <div class="product-details-actions">
+            <button type="button" class="primary-button" id="details-add-cart">
+              Add to Cart
+            </button>
+
+            <button type="button" class="secondary-button" id="details-wishlist">
+              ♡ Add to Wishlist
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFERS -->
     <section class="offer-section" id="offers">
       <div class="offer-content">
         <span>LIMITED TIME OFFER</span>
         <h2>Up To 40% OFF</h2>
-        <p>Grab exciting discounts on selected products. Don't miss out on these amazing deals!</p>
+        <p>
+          Grab exciting discounts on selected products.
+          Don't miss out on these amazing deals!
+        </p>
         <a href="#products" class="offer-btn">Explore Offers →</a>
       </div>
     </section>
 
+    <!-- BENEFITS -->
     <section class="benefits section-padding">
       <div class="section-heading">
         <span>SHOP WITH CONFIDENCE</span>
         <h2>Why Choose ShopEase?</h2>
       </div>
+
       <div class="benefit-container">
         <article class="benefit-card">
           <div class="benefit-icon">🚚</div>
           <h3>Fast Delivery</h3>
           <p>Quick and convenient delivery service.</p>
         </article>
+
         <article class="benefit-card">
           <div class="benefit-icon">🔒</div>
           <h3>Secure Shopping</h3>
           <p>A simple and safe shopping experience.</p>
         </article>
+
         <article class="benefit-card">
           <div class="benefit-icon">💬</div>
           <h3>Customer Support</h3>
@@ -164,42 +231,57 @@
       </div>
     </section>
 
+    <!-- WISHLIST -->
     <section class="wishlist-section section-padding" id="wishlist">
       <div class="section-heading">
         <span>YOUR FAVOURITES</span>
         <h2>My Wishlist</h2>
         <p>Products you have saved for later.</p>
       </div>
+
       <p class="wishlist-product-count" id="wishlist-product-count">0 products saved</p>
+
       <div class="wishlist-items" id="wishlist-items">
         <p class="empty-state">Your wishlist is empty.</p>
       </div>
     </section>
 
+    <!-- SHOPPING CART -->
     <section class="shopping-cart section-padding" id="shopping-cart">
       <div class="section-heading">
         <span>YOUR SHOPPING</span>
         <h2>Shopping Cart</h2>
         <p>Review your selected products.</p>
       </div>
+
       <div class="cart-items" id="cart-items">
         <p class="empty-state">Your cart is empty.</p>
       </div>
+
       <div class="cart-summary" id="cart-summary">
         <h3>Cart Summary</h3>
+
         <div class="summary-row">
           <span>Total Items:</span>
           <strong id="total-items">0</strong>
         </div>
+
         <div class="summary-row">
           <span>Total Price:</span>
           <strong id="total-price">₹0</strong>
         </div>
-        <button class="primary-button checkout-button" id="checkout-button" type="button">Proceed to Checkout</button>
-        <button class="secondary-button" id="clear-cart" type="button">Clear Cart</button>
+
+        <button class="primary-button checkout-button" id="checkout-button" type="button">
+          Proceed to Checkout
+        </button>
+
+        <button class="secondary-button" id="clear-cart" type="button">
+          Clear Cart
+        </button>
       </div>
     </section>
 
+    <!-- CHECKOUT -->
     <section class="checkout-section section-padding" id="checkout">
       <div class="section-heading">
         <span>ALMOST THERE</span>
@@ -210,47 +292,82 @@
       <div class="checkout-container">
         <div class="checkout-form-container">
           <h3>Customer Details</h3>
+
           <form id="checkout-form">
             <div class="form-group">
               <label for="customer-name">Full Name</label>
               <input type="text" id="customer-name" name="customerName" required minlength="3" placeholder="Enter your full name">
             </div>
+
             <div class="form-group">
               <label for="customer-email">Email Address</label>
               <input type="email" id="customer-email" name="customerEmail" required placeholder="Enter your email">
             </div>
+
             <div class="form-group">
               <label for="customer-phone">Phone Number</label>
-              <input type="tel" id="customer-phone" name="customerPhone" required maxlength="10" pattern="[6-9][0-9]{9}" placeholder="Enter 10-digit phone number">
+              <input
+                type="tel"
+                id="customer-phone"
+                name="customerPhone"
+                required
+                maxlength="10"
+                inputmode="numeric"
+                pattern="[6-9][0-9]{9}"
+                placeholder="Enter 10-digit phone number"
+              >
             </div>
+
             <div class="form-group">
               <label for="customer-address">Delivery Address</label>
               <textarea id="customer-address" name="customerAddress" rows="3" required minlength="10" placeholder="Enter your complete address"></textarea>
             </div>
+
             <div class="form-group">
               <label for="customer-city">City</label>
               <input type="text" id="customer-city" name="customerCity" required placeholder="Enter your city">
             </div>
+
             <div class="form-group">
               <label for="customer-pincode">PIN Code</label>
-              <input type="text" id="customer-pincode" name="customerPincode" required maxlength="6" pattern="[0-9]{6}" placeholder="Enter 6-digit PIN code">
+              <input
+                type="text"
+                id="customer-pincode"
+                name="customerPincode"
+                required
+                maxlength="6"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                placeholder="Enter 6-digit PIN code"
+              >
             </div>
-            <button type="submit" class="primary-button place-order-button">Place Demo Order</button>
+
+            <button type="submit" class="primary-button place-order-button">
+              Place Demo Order
+            </button>
           </form>
         </div>
 
         <aside class="checkout-summary">
           <h3>Order Summary</h3>
-          <div id="checkout-items"><p>Your cart is empty.</p></div>
+
+          <div id="checkout-items">
+            <p>Your cart is empty.</p>
+          </div>
+
           <div class="summary-row">
             <span>Total Items:</span>
             <strong id="checkout-total-items">0</strong>
           </div>
+
           <div class="summary-row">
             <span>Total Amount:</span>
             <strong id="checkout-total-price">₹0</strong>
           </div>
-          <p class="demo-note">Demo checkout only. No real payment will be collected.</p>
+
+          <p class="demo-note">
+            Demo checkout only. No real payment will be collected.
+          </p>
         </aside>
       </div>
 
@@ -262,23 +379,34 @@
         <strong id="confirmation-order-id"></strong>
         <p id="confirmation-customer"></p>
         <p id="confirmation-total"></p>
-        <p class="demo-note">This is a sample order confirmation. No actual purchase or payment was made.</p>
-        <button type="button" id="continue-shopping" class="primary-button">Continue Shopping</button>
+
+        <p class="demo-note">
+          This is a sample order confirmation.
+          No actual purchase or payment was made.
+        </p>
+
+        <button type="button" id="continue-shopping" class="primary-button">
+          Continue Shopping
+        </button>
       </div>
     </section>
 
+    <!-- MY ORDERS -->
     <section class="orders-section section-padding" id="my-orders">
       <div class="section-heading">
         <span>YOUR PURCHASES</span>
         <h2>My Orders</h2>
         <p>View your previously placed demo orders.</p>
       </div>
+
       <p class="orders-count-text" id="orders-count-text">0 orders placed</p>
+
       <div class="orders-container" id="orders-container">
         <p class="empty-state">You have not placed any orders yet.</p>
       </div>
     </section>
 
+    <!-- MY ACCOUNT -->
     <section class="account-section section-padding" id="my-account">
       <div class="section-heading">
         <span>YOUR ACCOUNT</span>
@@ -293,12 +421,35 @@
           <p id="profile-display-email">No email added</p>
 
           <div class="profile-details">
-            <div class="profile-detail-row"><span>Full Name</span><strong id="profile-name">Not provided</strong></div>
-            <div class="profile-detail-row"><span>Email Address</span><strong id="profile-email">Not provided</strong></div>
-            <div class="profile-detail-row"><span>Phone Number</span><strong id="profile-phone">Not provided</strong></div>
-            <div class="profile-detail-row"><span>Address</span><strong id="profile-address">Not provided</strong></div>
-            <div class="profile-detail-row"><span>City</span><strong id="profile-city">Not provided</strong></div>
-            <div class="profile-detail-row"><span>PIN Code</span><strong id="profile-pincode">Not provided</strong></div>
+            <div class="profile-detail-row">
+              <span>Full Name</span>
+              <strong id="profile-name">Not provided</strong>
+            </div>
+
+            <div class="profile-detail-row">
+              <span>Email Address</span>
+              <strong id="profile-email">Not provided</strong>
+            </div>
+
+            <div class="profile-detail-row">
+              <span>Phone Number</span>
+              <strong id="profile-phone">Not provided</strong>
+            </div>
+
+            <div class="profile-detail-row">
+              <span>Address</span>
+              <strong id="profile-address">Not provided</strong>
+            </div>
+
+            <div class="profile-detail-row">
+              <span>City</span>
+              <strong id="profile-city">Not provided</strong>
+            </div>
+
+            <div class="profile-detail-row">
+              <span>PIN Code</span>
+              <strong id="profile-pincode">Not provided</strong>
+            </div>
           </div>
 
           <div class="profile-actions">
@@ -309,31 +460,54 @@
 
         <div class="edit-profile-card" id="edit-profile-card" hidden>
           <h3>Edit Your Profile</h3>
+
           <form id="profile-form">
             <div class="form-group">
               <label for="profile-input-name">Full Name</label>
               <input type="text" id="profile-input-name" required minlength="3" placeholder="Enter your name">
             </div>
+
             <div class="form-group">
               <label for="profile-input-email">Email Address</label>
               <input type="email" id="profile-input-email" required placeholder="Enter your email">
             </div>
+
             <div class="form-group">
               <label for="profile-input-phone">Phone Number</label>
-              <input type="tel" id="profile-input-phone" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="Enter 10-digit phone number">
+              <input
+                type="tel"
+                id="profile-input-phone"
+                maxlength="10"
+                inputmode="numeric"
+                pattern="[6-9][0-9]{9}"
+                required
+                placeholder="Enter 10-digit phone number"
+              >
             </div>
+
             <div class="form-group">
               <label for="profile-input-address">Address</label>
               <textarea id="profile-input-address" rows="3" minlength="10" required placeholder="Enter your address"></textarea>
             </div>
+
             <div class="form-group">
               <label for="profile-input-city">City</label>
               <input type="text" id="profile-input-city" required placeholder="Enter your city">
             </div>
+
             <div class="form-group">
               <label for="profile-input-pincode">PIN Code</label>
-              <input type="text" id="profile-input-pincode" maxlength="6" pattern="[0-9]{6}" required placeholder="Enter 6-digit PIN code">
+              <input
+                type="text"
+                id="profile-input-pincode"
+                maxlength="6"
+                inputmode="numeric"
+                pattern="[0-9]{6}"
+                required
+                placeholder="Enter 6-digit PIN code"
+              >
             </div>
+
             <div class="profile-form-actions">
               <button type="submit" class="primary-button">Save Changes</button>
               <button type="button" id="cancel-profile-button" class="secondary-button">Cancel</button>
@@ -342,115 +516,137 @@
         </div>
       </div>
     </section>
-    
-<section class="admin-section section-padding" id="admin-dashboard">
-  <div class="section-heading">
-    <span>STORE MANAGEMENT</span>
-    <h2>Admin Dashboard</h2>
-    <p>Add, edit and manage ShopEase products.</p>
-  </div>
 
-  <div class="admin-container">
-
-    <div class="admin-stats">
-      <div class="admin-stat-card">
-        <h3 id="admin-total-products">0</h3>
-        <p>Total Products</p>
+    <!-- ADMIN DASHBOARD -->
+    <section class="admin-section section-padding" id="admin-dashboard">
+      <div class="section-heading">
+        <span>STORE MANAGEMENT</span>
+        <h2>Admin Dashboard</h2>
+        <p>Add, edit and manage ShopEase products.</p>
       </div>
-    </div>
 
-    <div class="admin-form-card">
-      <h3 id="admin-form-title">Add New Product</h3>
-
-      <form id="admin-product-form">
-        <input type="hidden" id="admin-product-id">
-
-        <div class="form-group">
-          <label for="admin-product-name">Product Name</label>
-          <input type="text" id="admin-product-name" required minlength="2"
-            placeholder="Enter product name">
+      <div class="admin-container">
+        <div class="admin-stats">
+          <div class="admin-stat-card">
+            <h3 id="admin-total-products">0</h3>
+            <p>Total Products</p>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="admin-product-category">Category</label>
-          <select id="admin-product-category" required>
-            <option value="">Select Category</option>
-            <option value="Electronics">Electronics</option>
-            <option value="Fashion">Fashion</option>
-            <option value="Accessories">Accessories</option>
-            <option value="Home & Living">Home &amp; Living</option>
-          </select>
+        <div class="admin-form-card">
+          <h3 id="admin-form-title">Add New Product</h3>
+
+          <form id="admin-product-form">
+            <input type="hidden" id="admin-product-id">
+
+            <div class="form-group">
+              <label for="admin-product-name">Product Name</label>
+              <input type="text" id="admin-product-name" required minlength="2" placeholder="Enter product name">
+            </div>
+
+            <div class="form-group">
+              <label for="admin-product-category">Category</label>
+              <select id="admin-product-category" required>
+                <option value="">Select Category</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Home & Living">Home &amp; Living</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="admin-product-price">Price (₹)</label>
+              <input type="number" id="admin-product-price" required min="1" step="0.01" placeholder="Enter price">
+            </div>
+
+            <div class="form-group">
+              <label for="admin-product-rating">Rating</label>
+              <input type="number" id="admin-product-rating" required min="0" max="5" step="0.1" value="4.5">
+            </div>
+
+            <div class="form-group">
+              <label for="admin-product-badge">Product Badge</label>
+              <select id="admin-product-badge" required>
+                <option value="New">New</option>
+                <option value="Popular">Popular</option>
+                <option value="Sale">Sale</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="admin-product-image">Product Image URL</label>
+              <input type="url" id="admin-product-image" required placeholder="https://example.com/product.jpg">
+            </div>
+
+            <div class="form-group">
+              <label for="admin-product-description">Product Description</label>
+              <textarea
+                id="admin-product-description"
+                rows="4"
+                required
+                minlength="10"
+                placeholder="Enter a detailed product description"
+              ></textarea>
+            </div>
+
+            <div class="admin-form-actions">
+              <button type="submit" class="primary-button" id="admin-save-button">
+                Save Product
+              </button>
+
+              <button type="button" class="secondary-button" id="admin-cancel-button" hidden>
+                Cancel Edit
+              </button>
+            </div>
+          </form>
         </div>
 
-        <div class="form-group">
-          <label for="admin-product-price">Price (₹)</label>
-          <input type="number" id="admin-product-price" required min="1"
-            placeholder="Enter price">
+        <div class="admin-products-card">
+          <h3>Manage Products</h3>
+          <p class="admin-help-text">Edit or delete products from your store.</p>
+
+          <div id="admin-products-list">
+            <p class="empty-state">Loading products...</p>
+          </div>
         </div>
-
-        <div class="form-group">
-          <label for="admin-product-rating">Rating</label>
-          <input type="number" id="admin-product-rating" required
-            min="0" max="5" step="0.1" value="4.5">
-        </div>
-
-        <div class="form-group">
-          <label for="admin-product-badge">Product Badge</label>
-          <select id="admin-product-badge" required>
-            <option value="New">New</option>
-            <option value="Popular">Popular</option>
-            <option value="Sale">Sale</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="admin-product-image">Product Image URL</label>
-          <input type="url" id="admin-product-image" required
-            placeholder="https://example.com/product.jpg">
-        </div>
-
-        <div class="admin-form-actions">
-          <button type="submit" class="primary-button" id="admin-save-button">
-            Save Product
-          </button>
-          <button type="button" class="secondary-button"
-            id="admin-cancel-button" hidden>
-            Cancel Edit
-          </button>
-        </div>
-      </form>
-    </div>
-
-    <div class="admin-products-card">
-      <h3>Manage Products</h3>
-      <p class="admin-help-text">Edit or delete products from your store.</p>
-
-      <div id="admin-products-list">
-        <p class="empty-state">Loading products...</p>
       </div>
-    </div>
+    </section>
 
-  </div>
-</section>
-
-
+    <!-- NEWSLETTER -->
     <section class="newsletter">
       <h2>Stay Updated!</h2>
       <p>Subscribe to receive updates about new products and offers.</p>
+
       <form class="newsletter-form" id="newsletter-form">
-        <input type="email" placeholder="Enter your email address" aria-label="Email address" required>
+        <input
+          type="email"
+          name="newsletterEmail"
+          placeholder="Enter your email address"
+          aria-label="Email address"
+          required
+        >
+
         <button type="submit">Subscribe</button>
       </form>
+
       <p class="newsletter-message" id="newsletter-message" aria-live="polite"></p>
     </section>
+
   </main>
 
+  <!-- FOOTER -->
   <footer id="contact">
     <div class="footer-container">
+
       <div class="footer-about">
         <h2>Shop<span>Ease</span></h2>
-        <p>Your one-stop destination for quality products and a better online shopping experience.</p>
+        <p>
+          Your one-stop destination for quality products
+          and a better online shopping experience.
+        </p>
       </div>
+
       <div class="footer-links">
         <h3>Quick Links</h3>
         <a href="#home">Home</a>
@@ -458,6 +654,7 @@
         <a href="#products">Products</a>
         <a href="#offers">Offers</a>
       </div>
+
       <div class="footer-links">
         <h3>Customer Service</h3>
         <a href="#contact">Contact Us</a>
@@ -465,21 +662,32 @@
         <a href="#contact">Privacy Policy</a>
         <a href="#contact">Terms &amp; Conditions</a>
       </div>
+
       <div class="footer-links">
         <h3>Contact Information</h3>
         <p>Email: support@shopease.demo</p>
         <p>Phone: +91 98765 43210</p>
         <p>India</p>
       </div>
+
     </div>
+
     <div class="copyright">
       <p>© 2026 ShopEase. All Rights Reserved.</p>
       <p>Designed and Developed as a Web Development Project.</p>
     </div>
   </footer>
 
-  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <button
+    id="back-to-top"
+    class="back-to-top"
+    type="button"
+    aria-label="Back to top"
+  >
+    ↑
+  </button>
 
   <script src="script.js"></script>
+
 </body>
 </html>
