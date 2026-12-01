@@ -1,10 +1,3 @@
-
-// ==========================================
-// SHOPEASE - COMPLETE JAVASCRIPT
-// STAGES 4 TO 11
-// ==========================================
-
-
 // 1. PRODUCT DATA
 
 const products = [
@@ -143,6 +136,26 @@ const cancelProfileButton = document.getElementById("cancel-profile-button");
 const newsletterForm = document.getElementById("newsletter-form");
 const newsletterMessage = document.getElementById("newsletter-message");
 const backToTopButton = document.getElementById("back-to-top");
+
+// ADMIN DASHBOARD ELEMENTS
+
+const adminButton = document.getElementById("admin-button");
+const adminDashboard = document.getElementById("admin-dashboard");
+
+const adminProductForm = document.getElementById("admin-product-form");
+const adminProductId = document.getElementById("admin-product-id");
+const adminProductName = document.getElementById("admin-product-name");
+const adminProductCategory = document.getElementById("admin-product-category");
+const adminProductPrice = document.getElementById("admin-product-price");
+const adminProductRating = document.getElementById("admin-product-rating");
+const adminProductBadge = document.getElementById("admin-product-badge");
+const adminProductImage = document.getElementById("admin-product-image");
+
+const adminProductsList = document.getElementById("admin-products-list");
+const adminTotalProducts = document.getElementById("admin-total-products");
+const adminFormTitle = document.getElementById("admin-form-title");
+const adminSaveButton = document.getElementById("admin-save-button");
+const adminCancelButton = document.getElementById("admin-cancel-button");
 
 
 // 3. HELPER FUNCTIONS
@@ -1001,6 +1014,236 @@ if (backToTopButton) {
   });
 }
 
+// 16. ADMIN PRODUCT MANAGEMENT
+
+function displayAdminProducts() {
+  if (!adminProductsList) return;
+
+  if (adminTotalProducts) {
+    adminTotalProducts.textContent = products.length;
+  }
+
+  if (products.length === 0) {
+    adminProductsList.innerHTML =
+      '<p class="empty-state">No products available. Add your first product!</p>';
+    return;
+  }
+
+  adminProductsList.innerHTML = products.map(product => `
+    <div class="admin-product-row">
+      <img src="${escapeHTML(product.image)}"
+           alt="${escapeHTML(product.name)}">
+
+      <div class="admin-product-details">
+        <h4>${escapeHTML(product.name)}</h4>
+        <p>${escapeHTML(product.category)}</p>
+        <strong>${formatPrice(product.price)}</strong>
+      </div>
+
+      <div class="admin-product-actions">
+        <button type="button"
+          class="admin-edit-button"
+          data-admin-action="edit"
+          data-id="${product.id}">
+          Edit
+        </button>
+
+        <button type="button"
+          class="admin-delete-button"
+          data-admin-action="delete"
+          data-id="${product.id}">
+          Delete
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function resetAdminForm() {
+  if (!adminProductForm) return;
+
+  adminProductForm.reset();
+  adminProductId.value = "";
+  adminProductRating.value = "4.5";
+
+  adminFormTitle.textContent = "Add New Product";
+  adminSaveButton.textContent = "Save Product";
+  adminCancelButton.hidden = true;
+}
+
+function updateProductDisplays() {
+  applyFilters();
+  displayAdminProducts();
+  displayWishlist();
+  displayCart();
+  displayCheckoutSummary();
+
+  // Remove deleted products from the wishlist.
+  wishlist = wishlist.filter(id =>
+    products.some(product => product.id === id)
+  );
+
+  updateWishlist();
+
+  // Remove deleted products from the cart.
+  cart = cart.filter(item =>
+    products.some(product => product.id === item.id)
+  );
+
+  updateCart();
+
+  saveProducts();
+}
+
+function editAdminProduct(productId) {
+  const product = products.find(item => item.id === productId);
+
+  if (!product) return;
+
+  adminProductId.value = product.id;
+  adminProductName.value = product.name;
+  adminProductCategory.value = product.category;
+  adminProductPrice.value = product.price;
+  adminProductRating.value = product.rating;
+  adminProductBadge.value = product.badge;
+  adminProductImage.value = product.image;
+
+  adminFormTitle.textContent = "Edit Product";
+  adminSaveButton.textContent = "Update Product";
+  adminCancelButton.hidden = false;
+
+  adminProductForm.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function deleteAdminProduct(productId) {
+  const product = products.find(item => item.id === productId);
+
+  if (!product) return;
+
+  const confirmed = confirm(
+    `Are you sure you want to delete ${product.name}?`
+  );
+
+  if (!confirmed) return;
+
+  products = products.filter(item => item.id !== productId);
+
+  // Remove this product from cart and wishlist.
+  cart = cart.filter(item => item.id !== productId);
+  wishlist = wishlist.filter(id => id !== productId);
+
+  updateProductDisplays();
+
+  resetAdminForm();
+
+  alert("Product deleted successfully!");
+}
+
+// Add or update a product.
+if (adminProductForm) {
+  adminProductForm.addEventListener("submit", event => {
+    event.preventDefault();
+
+    if (!adminProductForm.checkValidity()) {
+      adminProductForm.reportValidity();
+      return;
+    }
+
+    const productName = adminProductName.value.trim();
+    const productImage = adminProductImage.value.trim();
+    const productPrice = Number(adminProductPrice.value);
+    const productRating = Number(adminProductRating.value);
+
+    if (
+      !productName ||
+      !productImage ||
+      !Number.isFinite(productPrice) ||
+      productPrice <= 0 ||
+      !Number.isFinite(productRating) ||
+      productRating < 0 ||
+      productRating > 5
+    ) {
+      alert("Please enter valid product details.");
+      return;
+    }
+
+    const editingId = Number(adminProductId.value);
+
+    const productData = {
+      name: productName,
+      category: adminProductCategory.value,
+      price: productPrice,
+      rating: productRating,
+      badge: adminProductBadge.value,
+      image: productImage
+    };
+
+    if (editingId) {
+      const index = products.findIndex(item => item.id === editingId);
+
+      if (index === -1) {
+        alert("Product not found.");
+        return;
+      }
+
+      products[index] = {
+        ...products[index],
+        ...productData
+      };
+
+      alert("Product updated successfully!");
+    } else {
+      const newId = products.length
+        ? Math.max(...products.map(item => item.id)) + 1
+        : 1;
+
+      products.push({
+        id: newId,
+        ...productData
+      });
+
+      alert("New product added successfully!");
+    }
+
+    updateProductDisplays();
+    resetAdminForm();
+  });
+}
+
+// Edit and delete buttons.
+if (adminProductsList) {
+  adminProductsList.addEventListener("click", event => {
+    const button = event.target.closest("button[data-admin-action]");
+
+    if (!button) return;
+
+    const productId = Number(button.dataset.id);
+
+    if (button.dataset.adminAction === "edit") {
+      editAdminProduct(productId);
+    }
+
+    if (button.dataset.adminAction === "delete") {
+      deleteAdminProduct(productId);
+    }
+  });
+}
+
+// Open Admin Dashboard.
+if (adminButton) {
+  adminButton.addEventListener("click", () => {
+    scrollToSection("admin-dashboard");
+    displayAdminProducts();
+  });
+}
+
+// Cancel editing.
+if (adminCancelButton) {
+  adminCancelButton.addEventListener("click", resetAdminForm);
+}
 
 // 16. INITIAL PAGE DISPLAY
 
